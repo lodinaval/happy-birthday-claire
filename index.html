@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#160a24">
+<title>Happy birthday, Claire</title>
+<meta name="claude:search" content="A private birthday surprise page. A passcode keypad with a hint unlocks a title screen, then two decks of photo cards she swipes left or right, "what they saw" with captions and "what I saw", ending in a match screen and an envelope that opens into a typewritten letter. Dark purple, like a dating-app swipe deck turned into a birthday card.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 88 12 50a22 22 0 0 1 38-30 22 22 0 0 1 38 30z' fill='%23b693e6'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital@0;1&family=Great+Vibes&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#160a24;--deep:#0d0517;--lav:#d6bff7;--lav2:#b693e6;--ink:#f3eaff;--paper:#f5eff9;--dark:#2a1a33;
+    --script:'Great Vibes','Snell Roundhand',cursive;--mono:'Courier Prime','American Typewriter','Courier New',monospace;--type:'Special Elite','American Typewriter',monospace}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html,body{height:100%;background:var(--deep);color:var(--ink);font:16px/1.5 var(--mono);overflow:hidden;-webkit-tap-highlight-color:transparent}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+  :focus-visible{outline:2px solid var(--lav);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
+
+  .app{position:fixed;inset:0;max-width:480px;margin:0 auto;overflow:hidden;
+    background:radial-gradient(90% 55% at 90% 0%,#4a1f7a,transparent 65%),radial-gradient(80% 45% at 0% 100%,#3a1450,transparent 65%),var(--bg);
+    box-shadow:0 0 90px rgba(140,80,220,.2)}
+  .screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+    opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .6s,transform .6s,visibility 0s .6s}
+  .screen.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s,transform .6s}
+  .btn{align-self:center;padding:14px 26px;border-radius:40px;background:var(--lav);color:#1d0c30;font-size:15px;letter-spacing:.04em;box-shadow:0 0 26px rgba(190,140,255,.45)}
+  .script{font-family:var(--script);font-weight:400;background:linear-gradient(100deg,#f7efff,#d4b3ff 40%,#ffa6da 60%,#f7efff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(190,130,255,.45))}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ========== LOCK ========== -->
+<style>
+  #lock{justify-content:center;align-items:center;gap:26px;text-align:center}
+  #lock h1{font:400 21px var(--type);letter-spacing:.06em}
+  #lock p{font-size:13px;color:#cdb8ec;letter-spacing:.05em}
+  .dots{display:flex;gap:16px}
+  .dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--lav);transition:background .15s}
+  .dots i.on{background:var(--lav)}
+  .dots.shake{animation:shake .45s}
+  @keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+  .pad{display:grid;grid-template-columns:repeat(3,72px);gap:16px 22px}
+  .pad button{width:72px;height:72px;border-radius:50%;font-size:26px;background:rgba(214,191,247,.08);border:1px solid rgba(214,191,247,.24);transition:background .12s,transform .12s}
+  .pad button:active{background:rgba(214,191,247,.3);transform:scale(.94)}
+  .pad .ghost{visibility:hidden}
+  .pad .del{background:none;border-color:transparent;display:grid;place-items:center}
+</style>
+<section class="screen on" id="lock" aria-label="Passcode">
+  <h1>this one's just for you</h1>
+  <p>hint: your birthday (month + day)</p>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="pad" id="pad">
+    <button>1</button><button>2</button><button>3</button>
+    <button>4</button><button>5</button><button>6</button>
+    <button>7</button><button>8</button><button>9</button>
+    <button class="ghost" tabindex="-1">.</button><button>0</button>
+    <button class="del" data-del aria-label="Delete"><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 1h16v18H8L1 10z"/><path d="M12 6l8 8M20 6l-8 8"/></svg></button>
+  </div>
+</section>
+
+<!-- ========== TITLE ========== -->
+<style>
+  #hero{justify-content:center;padding-left:28px;padding-right:28px}
+  #hero small{font-size:15px;letter-spacing:.2em;color:var(--lav)}
+  #hero h1{font-size:clamp(80px,26vw,118px);line-height:1;margin-top:4px}
+  #hero .sub{margin-top:14px;font-size:17px;color:#e6d6ff}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chips span{padding:7px 13px;border-radius:20px;font-size:13px;border:1px solid rgba(214,191,247,.4);background:rgba(214,191,247,.08);color:#e9dcff}
+  .note{font-size:12px;color:#a891c9;margin-top:8px}
+  #hero .btn{margin-top:42px;align-self:flex-start}
+</style>
+<section class="screen" id="hero">
+  <small>happy birthday,</small>
+  <h1 class="script" id="heroName">Claire</h1>
+  <p class="sub">my all-time favourite match.</p>
+  <div class="chips"><span>books</span><span>writing</span><span>dramas</span><span>dogs &amp; cats</span><span>taking photos</span></div>
+  <button class="btn" id="startBtn">start swiping &rarr;</button>
+</section>
+
+<!-- ========== DECK ========== -->
+<style>
+  #deck{gap:14px}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+  .bar b{font:400 34px/1 var(--script);color:#e9d8ff}
+  .bar span{font-size:13px;color:var(--lav)}
+  .stack{position:relative;flex:1;min-height:0}
+  .card{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:#24123a;touch-action:none;user-select:none;-webkit-user-select:none;
+    box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 1px rgba(214,191,247,.22);will-change:transform;cursor:grab}
+  .card img{width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 50%);pointer-events:none;-webkit-user-drag:none}
+  .card.top img{animation:kb 14s ease-in-out infinite alternate}
+  @keyframes kb{from{transform:scale(1)}to{transform:scale(1.1)}}
+  .card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(18,7,30,.92));pointer-events:none}
+  .segs{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px;z-index:2}
+  .segs i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
+  .segs i.on{background:#fff}
+  .cap{position:absolute;left:18px;right:18px;bottom:18px;z-index:2}
+  .cap small{display:block;font-size:12px;letter-spacing:.14em;color:var(--lav);margin-bottom:4px}
+  .cap p{font-size:17px;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .stamp{position:absolute;top:44px;z-index:3;padding:6px 12px;border:3px solid;border-radius:10px;font:700 26px var(--mono);letter-spacing:.06em;opacity:0;pointer-events:none}
+  .stamp.yes{left:18px;color:#c9f7d8;border-color:#c9f7d8;transform:rotate(-14deg)}
+  .stamp.try{right:18px;color:#ffb3dc;border-color:#ffb3dc;transform:rotate(14deg)}
+  .acts{display:flex;justify-content:center;align-items:center;gap:26px}
+  .acts button{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(214,191,247,.1);border:1px solid rgba(214,191,247,.35)}
+  .acts .heart{width:76px;height:76px;background:var(--lav);color:#4a1f7a;box-shadow:0 0 26px rgba(190,140,255,.5)}
+  .acts .undo{width:46px;height:46px}
+  .hint{text-align:center;font-size:12px;color:#a891c9;margin-top:-4px}
+  .wiggle{animation:wiggle 1.6s ease-in-out 2}
+  @keyframes wiggle{20%{transform:translateX(-26px) rotate(-4deg)}50%{transform:translateX(26px) rotate(4deg)}75%{transform:none}}
+</style>
+<section class="screen" id="deck">
+  <div class="bar"><b id="deckTitle">what they saw</b><span id="count">1 / 7</span></div>
+  <div class="stack" id="stack"></div>
+  <div class="acts">
+    <button class="undo" id="undoBtn" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M3.5 13a9 9 0 1 0 2.6-6.4L3 9"/></svg></button>
+    <button id="noBtn" aria-label="Swipe left"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="heart" id="yesBtn" aria-label="Swipe right"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 3.5 12.6A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 8.5 6.6z"/></svg></button>
+  </div>
+  <p class="hint">swipe either way. it's a yes regardless.</p>
+</section>
+
+<!-- ========== DIVIDER ========== -->
+<style>
+  #div{justify-content:center;align-items:center;text-align:center;gap:26px}
+  #div h2{font-size:clamp(64px,19vw,92px);line-height:1.05}
+  #div small{font-size:13px;letter-spacing:.2em;color:var(--lav)}
+</style>
+<section class="screen" id="div">
+  <small id="divNum">part one</small>
+  <h2 class="script" id="divTitle">what they saw</h2>
+  <button class="btn" id="divBtn">see &rarr;</button>
+</section>
+
+<!-- ========== MATCH ========== -->
+<style>
+  #match{justify-content:center;align-items:center;text-align:center;gap:20px}
+  #match h2{font-size:clamp(64px,19vw,88px);line-height:1}
+  .pair{display:flex;align-items:center}
+  .pair img{width:124px;height:124px;border-radius:50%;object-fit:cover;border:3px solid var(--lav);box-shadow:0 0 30px rgba(190,140,255,.5)}
+  .pair img + img{margin-left:-18px}
+  .pair svg{position:relative;z-index:2;margin:0 -12px;color:#ffa6da;filter:drop-shadow(0 0 10px rgba(255,140,210,.7))}
+  #match p{max-width:26ch;color:#e6d6ff}
+  #match .btn{margin-top:14px}
+</style>
+<section class="screen" id="match">
+  <h2 class="script">it's a match</h2>
+  <div class="pair"><img src="photos/3.jpg" alt=""><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 3.5 12.6A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 8.5 6.6z"/></svg><img src="photos/1.jpg" alt="" style="object-position:50% 72%"></div>
+  <p>I love you, by the way.</p>
+  <button class="btn" id="giftBtn">one more thing &rarr;</button>
+</section>
+
+<!-- ========== ENVELOPE ========== -->
+<style>
+  #gift{justify-content:center;align-items:center;gap:34px}
+  #gift h2{font:400 19px var(--type);letter-spacing:.08em}
+  .env{position:relative;width:82%;max-width:340px;aspect-ratio:1.5;perspective:1000px;animation:float 3.4s ease-in-out infinite;cursor:pointer}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+  .env.open{animation:none}
+  .e-back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(#9d79c9,#8a66b8);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .e-letter{position:absolute;left:7%;right:7%;top:7%;height:82%;background:var(--paper);border-radius:3px;z-index:1;padding:12px 14px;font-size:11px;color:var(--dark);
+    background-image:repeating-linear-gradient(transparent 0 15px,rgba(120,80,170,.2) 15px 16px);transition:transform .9s cubic-bezier(.3,.9,.3,1) .45s}
+  .env.open .e-letter{transform:translateY(-62%)}
+  .e-front{position:absolute;inset:0;z-index:2;border-radius:6px;background:linear-gradient(170deg,#c4a6ea,#ab88d8);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+  .e-flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:3;transform-origin:50% 0;background:linear-gradient(#b796e2,#9f7bd0);clip-path:polygon(0 0,100% 0,50% 100%);
+    transition:transform .6s cubic-bezier(.5,0,.3,1),z-index 0s .3s}
+  .env.open .e-flap{transform:rotateX(180deg);z-index:0}
+  .seal{position:absolute;left:50%;top:50%;z-index:4;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#a066e0,#5b2a9a);box-shadow:0 3px 8px rgba(0,0,0,.4);color:#ead8ff;transition:opacity .25s,transform .25s}
+  .env.open .seal{opacity:0;transform:scale(1.4)}
+  .e-to{position:absolute;right:8%;bottom:9%;z-index:4;font:16px var(--type);color:#2a1640;transition:opacity .3s}
+  .env.open .e-to{opacity:0}
+  .tap{font-size:14px;letter-spacing:.08em;color:var(--lav);animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.65}50%{opacity:1}}
+  .ov{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(13,5,22,.82);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+    opacity:0;pointer-events:none;transition:opacity .5s}
+  .ov.show{opacity:1;pointer-events:auto}
+  .sheet{width:min(92vw,420px);max-height:86vh;max-height:86svh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--dark);border-radius:4px;padding:30px 24px 22px;
+    background-image:repeating-linear-gradient(transparent 0 27px,rgba(120,80,170,.17) 27px 28px);background-position:0 30px;box-shadow:0 30px 70px rgba(0,0,0,.6);
+    transform:translateY(40px) scale(.96);transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+  .ov.show .sheet{transform:none}
+  .body{font-size:15.5px;line-height:28px}
+  .body p{margin:0 0 28px;opacity:0;transform:translateY(6px);transition:opacity .7s,transform .7s}
+  .body p.in{opacity:1;transform:none}
+  .body .dear{font:400 34px/40px var(--script);padding-top:2px}
+  .body .sign{text-align:right;font:400 26px/28px var(--script)}
+  .fold{display:block;margin:6px auto 0;font-size:13px;letter-spacing:.06em;color:#6a4a92;padding:10px 16px}
+</style>
+<section class="screen" id="gift">
+  <h2>one more thing&hellip;</h2>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Open the letter">
+    <div class="e-back"></div>
+    <div class="e-letter">Happy Birthday My Queen</div>
+    <div class="e-front"></div>
+    <div class="e-flap"></div>
+    <div class="seal"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 3.5 12.6A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 8.5 6.6z"/></svg></div>
+    <div class="e-to">for claire</div>
+  </div>
+  <div class="tap">tap to open</div>
+</section>
+
+</div>
+
+<div class="ov" id="ov" aria-hidden="true">
+  <article class="sheet" id="sheet">
+    <div class="body" id="letter">
+      <!-- LETTER START -->
+      <p class="dear">Happy Birthday My Queen</p>
+      <p>Today marks the day that you turn 21. I bet you're shocked as well. Gone is the girl who thought that her life would end at 18.</p>
+      <p>With every birthday, is another year to cherish. To cherish with your loved ones, your friends and family, and me hehe.</p>
+      <p>I always love watching how you always maximize the time we spend together, taking photos and videos of our moments, laughing at kalye humor at need mo pako turuan, being passionate about reading books and writing your pieces, watching random drama and talking about it, petting the random dogs and cats we see, the small acts of kindness you do for other people that go unnoticed, and listening when it counts. You've matured and grown a lot. Thank you for doing your best and I'm always proud of you. I love you.</p>
+      <p>Saving the hugs and kisses for tomorrow hehe mwa. Sana nagustuhan mo itong website :PP</p>
+      <p class="sign">love, Keith</p>
+      <!-- LETTER END -->
+    </div>
+    <button class="fold" id="fold">fold it back &times;</button>
+  </article>
+</div>
+
+<script>
+{
+  /* ===== EDIT ME ===== */
+  const PASS_SHA256 = "53f4041ba0cc8ed13c5a119242af44e60105ea5e486e4e8e3153e770c09261bb";
+  const DECKS = [
+    {title:"what they saw", part:"part one", cards:[   // photo file, crop focus, caption
+      {n:2, cap:"OOTD"},
+      {n:6, p:"58% 50%", cap:"Sun-kissed"},
+      {n:5, cap:"Dimple"},
+      {n:7, p:"66% 45%", cap:"Hot and sexy"},
+      {n:4, p:"50% 35%", cap:"Cosplayer"},
+      {n:3, cap:"date Date"},
+      {n:1, p:"50% 78%", cap:"us"},
+    ]},
+    {title:"what I saw", part:"part two", cards:[      // no captions on purpose
+      {n:"w1"}, {n:"w2"}, {n:"w3"}, {n:"w4", p:"70% 60%"}, {n:"w5"},
+      {n:"w6"}, {n:"w7"}, {n:"w8"}, {n:"w10"},
+      {n:"w11", p:"60% 50%"}, {n:"w12"}, {n:"w13"}, {n:"w14"}, {n:"w15"},
+    ]},
+  ];
+  /* =================== */
+
+  const $ = s => document.querySelector(s);
+  const show = id => document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* --- passcode --- */
+  let code = '';
+  const dots = [...document.querySelectorAll('#dots i')];
+  const paint = () => dots.forEach((d,i) => d.classList.toggle('on', i < code.length));
+  async function sha(s){
+    if (!(window.crypto && crypto.subtle)) return null;
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+  }
+  async function press(k){
+    if (k === 'del') { code = code.slice(0,-1); paint(); return; }
+    if (code.length >= 4) return;
+    code += k; paint();
+    if (code.length < 4) return;
+    const h = await sha(code);
+    if (h === null || h === PASS_SHA256) setTimeout(() => show('hero'), 300);
+    else { const D = $('#dots'); D.classList.add('shake'); setTimeout(() => { D.classList.remove('shake'); code=''; paint(); }, 460); }
+  }
+  $('#pad').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.classList.contains('ghost')) return;
+    press(b.hasAttribute('data-del') ? 'del' : b.textContent.trim());
+  });
+
+  /* --- decks --- */
+  const stack = $('#stack');
+  let d = 0, i = 0, N = 0, cards = [], gone = [];
+  function buildDeck(k){
+    d = k; i = 0; gone = [];
+    const list = DECKS[k].cards; N = list.length;
+    $('#deckTitle').textContent = DECKS[k].title;
+    stack.innerHTML = list.map((c,j) => `
+      <div class="card" data-k="${j}">
+        <img src="photos/${c.n}.jpg" alt="" style="--p:${c.p || '50% 50%'}" draggable="false">
+        <div class="segs">${list.map((_,q) => `<i${q === j ? ' class="on"' : ''}></i>`).join('')}</div>
+        <div class="stamp yes">YES</div><div class="stamp try">NICE TRY</div>
+        ${c.cap ? `<div class="cap"><small>PHOTO ${j+1}</small><p>${esc(c.cap)}</p></div>` : ''}
+      </div>`).join('');
+    cards = [...stack.children];
+  }
+  function layout(){
+    cards.forEach((c,k) => {
+      c.classList.toggle('top', k === i);
+      c.style.zIndex = N - k;
+      c.style.transition = 'transform .45s cubic-bezier(.2,.8,.3,1), opacity .45s';
+      if (k < i)       { c.style.transform = `translateX(${gone[k] * 150}%) rotate(${gone[k] * 28}deg)`; c.style.opacity = 0; }
+      else if (k === i){ c.style.transform = 'none'; c.style.opacity = 1; }
+      else             { const q = Math.min(k - i, 2); c.style.transform = `translateY(${q * 12}px) scale(${1 - q * .05})`; c.style.opacity = q > 1 ? 0 : 1; }
+      c.querySelectorAll('.stamp').forEach(st => st.style.opacity = 0);
+    });
+    $('#count').textContent = `${Math.min(i + 1, N)} / ${N}`;
+    $('#undoBtn').style.visibility = i > 0 ? 'visible' : 'hidden';
+  }
+  function showDivider(k){
+    $('#divTitle').textContent = DECKS[k].title;
+    $('#divNum').textContent = DECKS[k].part;
+    $('#divBtn').onclick = () => {
+      buildDeck(k); show('deck'); layout();
+      if (k === 0) setTimeout(() => cards[0] && cards[0].classList.add('wiggle'), 900);   // teach the swipe once
+    };
+    show('div');
+  }
+  function fly(dir){
+    if (i >= N) return;
+    cards[i].querySelector(dir > 0 ? '.stamp.yes' : '.stamp.try').style.opacity = 1;
+    gone[i] = dir; i++;
+    setTimeout(layout, 120);
+    if (i === N) setTimeout(() => d < DECKS.length - 1 ? showDivider(d + 1) : show('match'), 700);
+  }
+  function undo(){ if (i > 0) { i--; layout(); } }
+
+  let drag = null;
+  stack.addEventListener('pointerdown', e => {
+    const c = e.target.closest('.card'); if (!c || +c.dataset.k !== i) return;
+    c.classList.remove('wiggle');
+    drag = {c, x: e.clientX, y: e.clientY, dx: 0, dy: 0};
+    c.setPointerCapture(e.pointerId); c.style.transition = 'none';
+  });
+  stack.addEventListener('pointermove', e => {
+    if (!drag) return;
+    drag.dx = e.clientX - drag.x; drag.dy = e.clientY - drag.y;
+    drag.c.style.transform = `translate(${drag.dx}px, ${drag.dy * .25}px) rotate(${drag.dx / 16}deg)`;
+    drag.c.querySelector('.stamp.yes').style.opacity = Math.max(0, Math.min(1, drag.dx / 90));
+    drag.c.querySelector('.stamp.try').style.opacity = Math.max(0, Math.min(1, -drag.dx / 90));
+  });
+  const end = () => {
+    if (!drag) return;
+    const {dx} = drag; drag = null;
+    if (Math.abs(dx) > 90) fly(Math.sign(dx)); else layout();
+  };
+  stack.addEventListener('pointerup', end);
+  stack.addEventListener('pointercancel', end);
+
+  $('#yesBtn').addEventListener('click', () => fly(1));
+  $('#noBtn').addEventListener('click', () => fly(-1));
+  $('#undoBtn').addEventListener('click', undo);
+  document.addEventListener('keydown', e => {
+    if ($('#lock').classList.contains('on')) {
+      if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('del');
+    } else if ($('#deck').classList.contains('on')) {
+      if (e.key === 'ArrowRight') fly(1); else if (e.key === 'ArrowLeft') fly(-1); else if (e.key === 'Backspace') undo();
+    }
+  });
+
+  $('#startBtn').addEventListener('click', () => showDivider(0));
+  $('#giftBtn').addEventListener('click', () => show('gift'));
+
+  /* --- envelope -> letter --- */
+  const env = $('#env'), ov = $('#ov');
+  function showLetter(){
+    ov.classList.add('show'); ov.setAttribute('aria-hidden','false'); $('#sheet').scrollTop = 0;
+    [...document.querySelectorAll('#letter p')].forEach((p,k) => setTimeout(() => p.classList.add('in'), 350 + k * 450));
+  }
+  function openEnv(){
+    if (env.classList.contains('open')) return showLetter();
+    env.classList.add('open'); setTimeout(showLetter, 1400);
+  }
+  env.addEventListener('click', openEnv);
+  env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnv(); } });
+  $('#fold').addEventListener('click', () => { ov.classList.remove('show'); ov.setAttribute('aria-hidden','true'); });
+  ov.addEventListener('click', e => { if (e.target === ov) $('#fold').click(); });
+
+  DECKS.forEach((dk,k) => setTimeout(() => dk.cards.forEach(c => { const im = new Image(); im.src = `photos/${c.n}.jpg`; }), k * 4000));   // preload
+}
+</script>
+</body>
+</html>
